@@ -73,6 +73,8 @@ npm run build
 # 生成的静态站点位于 XHBlogs/out
 ```
 
+> 构建脚本显式使用 webpack 模式（`next build --webpack`）。这是为了避开 Turbopack 在 GitHub 托管构建机上加载 Google 字体时出现的 `@vercel/turbopack-next/internal/font/google/font` 解析问题；页面功能与外观不受影响。
+
 ## 写一篇新文章
 
 在 `XHBlogs/posts/` 新建一个英文文件名（会成为网址路径），例如 `my-new-post.md`：
