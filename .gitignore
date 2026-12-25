@@ -1,0 +1,11 @@
+# Local runtime and build output
+XHBlogs/node_modules/
+XHBlogs/.next/
+XHBlogs/out/
+XHBlogs/.env*
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+*.log
