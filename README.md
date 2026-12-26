@@ -1,8 +1,8 @@
-# Weiran 的拾光笔记
+# Weiran 的学习杂谈
 
 基于开源项目 [XingHuisamaBlogs（XHBlogs）](https://github.com/heiehiehi/XinghuisamaBlogs) 定制的个人博客，使用 Next.js 16、React 19 与 Tailwind CSS 4 构建，并改造为可部署在 GitHub Pages 的纯静态站点。
 
-![拾光笔记首页预览](docs/preview.jpg)
+![学习杂谈首页预览](docs/preview.jpg)
 
 - 线上博客：<https://weiran112.github.io/>
 - 源码仓库：<https://github.com/weiran112/weiran112.github.io>

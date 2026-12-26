@@ -208,12 +208,12 @@ export default function Home() {
         <div className={styles.heroShade} aria-hidden="true" />
 
         <Link prefetch={false} href="/" className={styles.mobileBrand}>
-          Weiran<span>的</span>拾光笔记
+          Weiran<span>的</span>学习杂谈
         </Link>
 
         <div className={styles.heroContent}>
           <p className={styles.heroKicker}>VOL. 01 · 2026 · WEIRAN&apos;S NOTEBOOK</p>
-          <h1 id="home-hero-title" className={styles.heroTitle}>拾光笔记</h1>
+          <h1 id="home-hero-title" className={styles.heroTitle}>学习杂谈</h1>
           <p className={styles.heroSubtitle}>{siteConfig.bio}</p>
           <p className={styles.heroNote}>记录那些值得回头看的思考、创造与日子。</p>
 
@@ -438,7 +438,7 @@ export default function Home() {
 
         <footer className={styles.footer}>
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-            <p>© 2026 拾光笔记 · Weiran</p>
+            <p>© 2026 学习杂谈 · Weiran</p>
             <div className={styles.footerLinks}>
               <Link prefetch={false} href="/about">关于</Link>
               <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>

@@ -3,14 +3,14 @@
 
 export const siteConfig = {
   // 1. 网站标题与博主信息
-  title: "Weiran 的拾光笔记",
+  title: "Weiran 的学习杂谈",
   faviconUrl: "/images/favicon.png",
   authorName: "Weiran",
   bio: "在代码、学习与日常之间，收集一点微光。",
 
   navTitle: "Weiran",
   navSuffix: "的",
-  navAfter: "拾光笔记",
+  navAfter: "学习杂谈",
 
   // 2. 头像与站点图标（静态资源放在 public/images 中）
   avatarUrl: "/images/avatar.png",
@@ -116,7 +116,7 @@ export const siteConfig = {
   },
 
   friendLinkApplyFormat:
-    "名称：Weiran 的拾光笔记\n简介：在代码、学习与日常之间，收集一点微光。\n链接：https://weiran112.github.io/\n头像：https://weiran112.github.io/images/avatar.png",
+    "名称：Weiran 的学习杂谈\n简介：在代码、学习与日常之间，收集一点微光。\n链接：https://weiran112.github.io/\n头像：https://weiran112.github.io/images/avatar.png",
 
   // 静态站点暂时关闭依赖 GitHub Issues 与评论接口的等级/工坊数据系统
   enableLevelSystem: false,
