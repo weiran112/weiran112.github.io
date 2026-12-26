@@ -7,7 +7,6 @@ import Navbar from '../components/Navbar';
 import SearchBar from '../components/SearchBar';
 import HomeThemeToggle from '../components/HomeThemeToggle';
 import { siteConfig } from '../siteConfig';
-import { albums } from '../data/albums';
 import styles from './home.module.css';
 
 type PostItem = {
@@ -170,7 +169,6 @@ export default function Home() {
 
   const featuredPost = allPosts[0] || null;
   const morePosts = allPosts.slice(1, 4);
-  const recentChatters = allChatters.slice(0, 2);
   const searchPosts = allPosts.map(({ slug, title, description, tags, date }) => ({
     slug,
     title,
@@ -186,16 +184,6 @@ export default function Home() {
   const popularTags = [...tagCounts.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
     .slice(0, 10);
-
-  const galleryPreview = albums
-    .flatMap((album) =>
-      album.photos.map((photo) => ({
-        ...photo,
-        albumTitle: album.title,
-      })),
-    )
-    .slice(0, 3);
-  const totalPhotos = albums.reduce((total, album) => total + album.photos.length, 0);
 
   return (
     <div data-home-page className={styles.page}>
@@ -323,35 +311,6 @@ export default function Home() {
                 )}
               </section>
 
-              <section className={styles.gallerySection} aria-labelledby="home-gallery-title">
-                <header className={styles.sectionHead}>
-                  <div>
-                    <p className={styles.eyebrow}>MOMENTS IN COLOR</p>
-                    <h2 id="home-gallery-title" className={styles.sectionTitle}>光影拾集</h2>
-                  </div>
-                  <Link prefetch={false} href="/photowall" className={styles.headLink}>
-                    照片墙
-                    <ArrowUpRightIcon />
-                  </Link>
-                </header>
-
-                <div className={styles.galleryGrid}>
-                  {galleryPreview.map((photo, index) => (
-                    <Link
-                      prefetch={false}
-                      href="/photowall"
-                      key={`${photo.albumTitle}-${photo.caption || index}`}
-                      className={styles.galleryTile}
-                    >
-                      <img src={photo.url} alt={photo.caption || photo.albumTitle} loading="lazy" />
-                      <span className={styles.galleryMeta}>
-                        <small>{photo.albumTitle}</small>
-                        <strong>{photo.caption || '一帧光景'}</strong>
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
             </main>
 
             <aside className={styles.sidebar} aria-label="博客侧栏">
@@ -369,7 +328,7 @@ export default function Home() {
                 <p className={styles.authorBio}>{siteConfig.bio}</p>
                 <p className={styles.authorExtra}>这里记录学习、项目与生活里值得停留的瞬间。</p>
                 <p className={styles.authorMeta}>
-                  {allPosts.length} 篇文章 · {allChatters.length} 篇杂谈 · {totalPhotos} 张照片
+                  {allPosts.length} 篇文章 · {allChatters.length} 篇杂谈
                 </p>
                 <div className={styles.authorActions}>
                   <Link prefetch={false} href="/about" className={styles.aboutLink}>
@@ -408,26 +367,6 @@ export default function Home() {
                   ))}
                 </div>
               </section>
-
-              {recentChatters.length > 0 && (
-                <section className={styles.sideBlock}>
-                  <p className={styles.eyebrow}>RECENT NOTES</p>
-                  <h3 className={styles.sideTitle}>最近杂谈</h3>
-                  <div className={styles.chatterList}>
-                    {recentChatters.map((chatter) => (
-                      <Link prefetch={false} key={chatter.slug} href={`/chatter/${chatter.slug}`} className={styles.chatterItem}>
-                        <time dateTime={chatter.isoDate} className={styles.chatterDate}>{chatter.displayDate}</time>
-                        <h4 className={styles.chatterTitle}>{chatter.title}</h4>
-                        <p className={styles.chatterDesc}>{chatter.description}</p>
-                      </Link>
-                    ))}
-                  </div>
-                  <Link prefetch={false} href="/chatter" className={styles.moreLink}>
-                    全部杂谈
-                    <ArrowRightIcon />
-                  </Link>
-                </section>
-              )}
 
               <blockquote className={styles.sideQuote}>
                 “把平凡的日子过成诗，把走过的路写成一束光。”

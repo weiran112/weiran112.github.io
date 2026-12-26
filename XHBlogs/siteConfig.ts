@@ -36,9 +36,8 @@ export const siteConfig = {
   ],
   activeBgGroup: "default",
 
-  // 4. 默认封面与照片墙
+  // 4. 默认封面
   defaultPostCover: "/images/covers/cover-default.jpg",
-  photoWallImage: "/images/backgrounds/aurora-dawn.jpg",
 
   // 5. 歌单留空：GitHub Pages 是纯静态站点，不运行音乐解析接口。
   // 如以后部署带服务端的版本，可以在这里填写网易云歌曲 ID。
@@ -51,10 +50,6 @@ export const siteConfig = {
     qq: "",
     wechat: "",
   },
-  counts: {
-    photos: 7,
-  },
-
   chatterTitle: "日常杂谈",
   chatterDescription: "关于代码、学习与生活的碎片记录",
 

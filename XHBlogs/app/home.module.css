@@ -702,83 +702,6 @@
   font-weight: 700;
 }
 
-/* -------------------------------- Gallery --------------------------------- */
-
-.gallerySection {
-  margin-top: 56px;
-  padding-top: 52px;
-  border-top: 1px solid var(--home-line);
-}
-
-.galleryGrid {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  grid-template-rows: repeat(2, 144px);
-  gap: 12px;
-}
-
-.galleryTile {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #191632;
-}
-
-.galleryTile:first-child {
-  grid-row: 1 / span 2;
-}
-
-.galleryTile img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.96);
-  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.galleryTile:hover img {
-  transform: scale(1.06);
-}
-
-.galleryTile::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11, 8, 31, 0) 34%, rgba(11, 8, 31, 0.76) 100%);
-  content: "";
-}
-
-.galleryMeta {
-  position: absolute;
-  z-index: 1;
-  right: 18px;
-  bottom: 16px;
-  left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: #fff;
-}
-
-.galleryMeta small {
-  color: rgba(255, 255, 255, 0.66);
-  font-family: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.galleryMeta strong {
-  font-family: var(--font-serif), "Noto Serif SC", "Songti SC", "SimSun", serif;
-  font-size: 1.04rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-
 /* -------------------------------- Sidebar --------------------------------- */
 
 .sidebar {
@@ -982,81 +905,6 @@
   color: var(--home-faint);
   font-size: 9px;
   opacity: 0.75;
-}
-
-.chatterList {
-  margin-top: 14px;
-}
-
-.chatterItem {
-  display: block;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--home-line);
-}
-
-.chatterItem:first-child {
-  padding-top: 0;
-}
-
-.chatterItem:last-child {
-  padding-bottom: 4px;
-  border-bottom: 0;
-}
-
-.chatterDate {
-  display: block;
-  color: var(--home-faint);
-  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-}
-
-.chatterTitle {
-  margin: 5px 0 0;
-  color: var(--home-ink);
-  font-family: var(--font-serif), "Noto Serif SC", "Songti SC", "SimSun", serif;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.65;
-  transition: color 0.3s ease;
-}
-
-.chatterItem:hover .chatterTitle {
-  color: var(--home-accent);
-}
-
-.chatterDesc {
-  display: -webkit-box;
-  margin: 5px 0 0;
-  overflow: hidden;
-  color: var(--home-muted);
-  font-size: 12px;
-  line-height: 1.8;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-.moreLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 7px;
-  color: var(--home-accent);
-  font-family: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.7;
-  letter-spacing: 0.03em;
-}
-
-.moreLink svg {
-  transition: transform 0.3s ease;
-}
-
-.moreLink:hover svg {
-  transform: translateX(3px);
 }
 
 .sideQuote {
@@ -1303,10 +1151,6 @@
     line-height: 1.5;
   }
 
-  .gallerySection {
-    margin-top: 44px;
-    padding-top: 42px;
-  }
 }
 
 @media (max-width: 600px) {
@@ -1330,36 +1174,6 @@
 
   .postTitle {
     font-size: 1.35rem;
-  }
-
-  .galleryGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 176px 126px;
-  }
-
-  .galleryTile:first-child {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-
-  .galleryTile:nth-child(2) {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .galleryTile:nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .galleryMeta {
-    right: 14px;
-    bottom: 13px;
-    left: 14px;
-  }
-
-  .galleryMeta strong {
-    font-size: 0.95rem;
   }
 
   .aboutCard {
@@ -1418,7 +1232,6 @@
   .featureCard,
   .featureImg,
   .postThumb img,
-  .galleryTile img,
   .ctaIcon,
   .iconButton {
     transition: none;
