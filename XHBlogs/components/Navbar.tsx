@@ -6,11 +6,13 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
 import { siteConfig } from '../siteConfig';
 
-export default function Navbar() {
+export default function Navbar({ variant = 'default' }: { variant?: 'default' | 'overlay' }) {
   const [showNav, setShowNav] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isOverlay = variant === 'overlay';
+  const overHero = isOverlay && lastScrollY < 90;
 
   // --- 🌟 物理引擎：菜单转动逻辑 ---
   const wheelRef = useRef<HTMLDivElement>(null);
@@ -53,6 +55,11 @@ export default function Navbar() {
     if (isMobileMenuOpen) rawRotation.set(0);
   }, [isMobileMenuOpen, rawRotation]);
 
+  // 客户端路由切换后同步一次滚动位置，避免从内页返回首页时导航栏仍是深色文字
+  useEffect(() => {
+    setLastScrollY(window.scrollY);
+  }, [pathname]);
+
   // 控制 PC 端导航栏
   useEffect(() => {
     const handleScroll = () => {
@@ -85,21 +92,31 @@ export default function Navbar() {
   return (
     <>
       {/* PC端导航栏 */}
-      <header className={`hidden md:block w-full fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${showNav ? 'translate-y-0' : '-translate-y-full'} bg-white/40 dark:bg-slate-900/50 backdrop-blur-xl border-white/20 dark:border-white/5 shadow-sm`}>
+      <header className={`hidden md:block w-full fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${showNav ? 'translate-y-0' : '-translate-y-full'} ${
+        overHero
+          ? 'bg-gradient-to-b from-[#120d31]/70 via-[#120d31]/20 to-transparent border-transparent'
+          : isOverlay
+            ? 'bg-[#f8f4ed]/85 dark:bg-[#0b0f1f]/85 backdrop-blur-xl border-black/5 dark:border-white/10 shadow-[0_16px_40px_-30px_rgba(39,25,76,.55)]'
+            : 'bg-white/40 dark:bg-slate-900/50 backdrop-blur-xl border-white/20 dark:border-white/5 shadow-sm'
+      }`}>
         <div className="w-[90%] max-w-6xl mx-auto h-16 flex items-center justify-between px-4 sm:px-[30px] box-border">
-          <Link prefetch={false} href="/" className="text-xl font-black text-slate-800 dark:text-white tracking-tighter hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300">
+          <Link prefetch={false} href="/" className={`text-xl font-black tracking-tighter transition-all duration-300 ${overHero ? 'text-white hover:text-white/80' : 'text-slate-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400'}`}>
             {siteConfig.navTitle || siteConfig.authorName}
-            <span className="text-indigo-500 mx-1">{siteConfig.navSuffix || 'の'}</span>
+            <span className={`mx-1 ${overHero ? 'text-[#d6c9ff]' : 'text-indigo-500'}`}>{siteConfig.navSuffix || 'の'}</span>
             {siteConfig.navAfter || '宝藏之地'}
           </Link>
-          <nav className="flex gap-8 text-sm font-bold">
+          <nav className="flex gap-7 text-sm font-bold">
             {/* PC端依然使用全量的 navLinks */}
             {navLinks.map((link) => {
               const isActive = pathname === link.href || pathname === `${link.href}/`;
               return (
-                <Link prefetch={false} key={link.href} href={link.href} className={`relative py-1 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}>
+                <Link prefetch={false} key={link.href} href={link.href} className={`relative py-1 transition-colors ${
+                  overHero
+                    ? isActive ? 'text-white' : 'text-white/70 hover:text-white'
+                    : isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'
+                }`}>
                   {link.name}
-                  {isActive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full animate-pulse"></span>}
+                  {isActive && <span className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full animate-pulse ${overHero ? 'bg-white' : 'bg-indigo-500'}`}></span>}
                 </Link>
               );
             })}

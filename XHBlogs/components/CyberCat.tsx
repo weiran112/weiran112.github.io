@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 import { requestPetReply } from '../lib/petChat';
 
 export default function CyberCat() {
+  const pathname = usePathname();
   const [isPetted, setIsPetted] = useState(false);
   const [speech, setSpeech] = useState<string | null>(null);
   const [showInput, setShowInput] = useState(false);
@@ -91,6 +93,8 @@ export default function CyberCat() {
     return () => clearInterval(randomTalkInterval);
   }, [speech, showInput, isThinking]);
 
+  // 首页保持简洁，宠物在其他页面继续陪伴
+  if (pathname === '/') return null;
 
   return (
     <motion.div

@@ -68,14 +68,15 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
   }, [searchQuery, posts]);
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto mb-10 z-[100]" ref={containerRef}>
+    <div className="relative z-[100] w-full" ref={containerRef}>
       <form className="relative group" onSubmit={(e) => e.preventDefault()}>
 
         {/* 先渲染 Input */}
         <input
           type="text"
-          className="w-full pl-14 pr-6 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl shadow-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-800 dark:text-slate-200 transition-all placeholder-slate-500 dark:placeholder-slate-400 font-medium text-lg relative z-0"
-          placeholder="搜寻标题、描述或标签..."
+          className="w-full rounded-2xl border border-[#2f254d]/10 bg-white/85 py-3 pl-11 pr-4 text-sm font-medium text-slate-800 shadow-[0_14px_34px_-24px_rgba(48,31,82,.42)] outline-none backdrop-blur-md transition-all placeholder:text-slate-400 focus:border-indigo-400/60 focus:ring-4 focus:ring-indigo-500/10 dark:border-white/10 dark:bg-white/[0.045] dark:text-slate-100 dark:placeholder:text-slate-500"
+          placeholder="搜索标题、描述或标签..."
+          aria-label="搜索文章"
           value={searchQuery}
           onChange={(e) => {
             setSearchQuery(e.target.value);
@@ -87,7 +88,7 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
         />
 
         {/* 🌟 核心修复：把放大镜放在 input 之后，并且加上 z-10 强制置顶！ */}
-        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none select-none z-10">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex select-none items-center pl-4">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -96,7 +97,7 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="w-5 h-5 text-slate-400 group-focus-within:text-indigo-500 transition-colors drop-shadow-sm"
+            className="h-4 w-4 text-slate-400 transition-colors group-focus-within:text-indigo-500"
           >
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -112,19 +113,19 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 right-0 mt-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-3xl border border-white/50 dark:border-slate-700/50 rounded-3xl shadow-2xl overflow-hidden max-h-[450px] overflow-y-auto z-20"
+            className="absolute left-0 right-0 top-full z-20 mt-2 max-h-[390px] overflow-y-auto overflow-x-hidden rounded-2xl border border-black/5 bg-white/95 shadow-[0_24px_64px_-28px_rgba(37,23,74,.4)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#12162a]/95"
           >
             {searchResults.length > 0 ? (
-              <div className="flex flex-col py-3">
+              <div className="flex flex-col py-2">
                 {searchResults.map((post) => (
                   <Link prefetch={false}
                     href={`/posts/${post.slug}`}
                     key={post.slug}
                     onClick={() => setIsOpen(false)}
-                    className="px-6 py-5 hover:bg-indigo-50/80 dark:hover:bg-indigo-500/10 transition-colors group border-b border-slate-100/50 dark:border-slate-800/50 last:border-0 flex flex-col gap-2"
+                    className="group flex flex-col gap-1.5 border-b border-slate-100/80 px-4 py-3.5 transition-colors last:border-0 hover:bg-indigo-50/70 dark:border-white/5 dark:hover:bg-indigo-500/10"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <h4 className="text-lg font-bold text-slate-800 dark:text-slate-200 transition-colors line-clamp-1">
+                      <h4 className="line-clamp-1 text-[15px] font-bold text-slate-800 transition-colors dark:text-slate-200">
                         <Highlight text={post.title} query={searchQuery} />
                       </h4>
                       {post.date && (
@@ -135,13 +136,13 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
                     </div>
 
                     {post.description && (
-                      <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                      <p className="line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                         <Highlight text={post.description} query={searchQuery} />
                       </p>
                     )}
 
                     {post.tags && post.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-2">
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {post.tags.map(tag => (
                           <span key={tag} className="flex items-center text-[10px] font-bold px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-md">
                             <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-0.5 opacity-60">

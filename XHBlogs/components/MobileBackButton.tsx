@@ -1,11 +1,15 @@
 // src/components/MobileBackButton.tsx
 "use client";
 
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 
 export default function MobileBackButton() {
   const router = useRouter();
+  const pathname = usePathname();
+
+  // 首页不需要返回按钮，保持首屏干净
+  if (pathname === '/') return null;
 
   return (
     <button
